@@ -20,17 +20,16 @@ release notes.
 - v1.9.2: no button on top of the scene; the guided tour starts from its icon under the hutch.
 - v1.10.0: Live channels is the first results view, a live oscilloscope of I0, It and Iref at ten readings a second
   (src/lib/twin/live-feed.ts, src/components/twin/live-scope.tsx).
+- v1.11.0: the Bragg axis moves like a motor (trapezoidal, 3 deg/s, `motorStep` in hutch-3d-layout.ts) and the crystals
+  follow the scan energy during Acquire through a shared cursor (src/components/twin/scan-cursor.ts), with a badge
+  saying what the mono is doing. Steps 1 and 2 below, except the detector slide.
 
 ## Next, in order
 
-1. **The 3D hutch moves with its controls.** The crystals turn to a new Bragg angle at a motor-like pace instead of
-   snapping, and the second crystal slides with them; the fluorescence detector slides when its distance changes.
-   Check: unit test for the easing; a browser test that the crystal is between its old and new angle shortly after an
-   energy change; reduced motion still snaps.
-2. **Acquire runs in the 3D view.** During a scan the monochromator steps through the scan energies in step with the
-   points appearing on the plot, the readout strip shows the scan energy, and the scene says it is scanning. A small
-   shared cursor (not React state) carries the shown point's energy from the results dock to the scene.
-   Check: browser test that the drawn energy changes during a scan and returns after it.
+1. **The fluorescence detector slides with its distance.** The detector in the 3D hutch stands at a fixed place while
+   `sdd.distance_mm` changes its solid angle. Check: a browser test that the drawn detector moves after a distance
+   change; reduced motion still snaps.
+2. (done in v1.11.0)
 3. **The XRF spectrum fills up live** like a real MCA: counts accumulate with live time and dead time shown, and start
    again when a control changes. Check: the total counts grow with time; the shape matches the expected spectrum.
 4. **The whole site feels smooth.** Measure interaction latency and layout shift on the main pages at phone size, fix the
